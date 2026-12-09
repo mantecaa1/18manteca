@@ -191,6 +191,7 @@ footer{padding:30px;font-size:14px;color:#888}
 <script>
 /* ===================== CONFIGURACIÓN (EDITÁ ACÁ) ===================== */
 const CONFIG = {
+  grupo: "Cena",   // identifica esta invitación en la hoja de cálculo
   nombre: "Mateo",
   fechaEvento: "2026-12-19T21:30:00",  // AAAA-MM-DDTHH:MM:SS-03:00
   fechaTexto: "19 . 12 . 26",
@@ -273,7 +274,7 @@ $('formSong').addEventListener('submit',async e=>{
   if(CONFIG.urlSheets.startsWith('PEGA')){msg.textContent='Falta configurar la URL de Google Sheets.';return}
   b.disabled=true;b.textContent='Enviando...';
   try{
-    await fetch(CONFIG.urlSheets,{method:'POST',mode:'no-cors',body:new URLSearchParams({tipo:'cancion',tema:tema.value.trim(),nombre:nom})});
+    await fetch(CONFIG.urlSheets,{method:'POST',mode:'no-cors',body:new URLSearchParams({tipo:'cancion',tema:tema.value.trim(),nombre:nom,grupo:CONFIG.grupo})});
     msg.innerHTML='<span class="oro">¡Anotado! Esa suena esa noche 🎶</span>';
     tema.value='';prev.innerHTML='';bBus.hidden=true;
   }catch(err){msg.textContent='Hubo un error, intentá de nuevo.'}
@@ -288,7 +289,7 @@ $('form').addEventListener('submit',async e=>{
   if(CONFIG.urlSheets.startsWith('PEGA')){msg.textContent='Falta configurar la URL de Google Sheets.';return}
   b.disabled=true;b.textContent='Enviando...';
   const datos=new URLSearchParams({nombre:f.nombre.value.trim(),
-    asistencia:'Confirmado',restricciones:f.restricciones.value.trim()});
+    asistencia:'Confirmado',restricciones:f.restricciones.value.trim(),grupo:CONFIG.grupo});
   try{
     await fetch(CONFIG.urlSheets,{method:'POST',mode:'no-cors',body:datos});
     window.nombreInv=f.nombre.value.trim();
